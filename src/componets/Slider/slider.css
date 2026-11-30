@@ -1,0 +1,54 @@
+.slide {
+  margin-top: var(--section-spacing);
+  color: var(--color-primary);
+}
+
+.heading {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.heading h2 {
+  margin-bottom: 0;
+}
+
+.arrow {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+.arrow button {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.content {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-xl);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.content::-webkit-scrollbar {
+  display: none;
+}
+
+.content > * {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
+}
+
+card > .container {
+  padding-inline: 0;
+}
+.arrow button:disabled {
+  cursor: default;
+}

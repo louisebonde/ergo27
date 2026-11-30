@@ -1,0 +1,70 @@
+/* components/Kort/kort.css */
+.kort__ramme {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+.kort {
+  width: 100%;
+  overflow: hidden; /* intet stikker ud over containeren */
+  touch-action: none; /* browseren må ikke selv scrolle eller zoome siden her */
+  cursor: grab;
+  border-radius: var(--border-radius);
+  background: var(--color-katteurt);
+}
+
+.kort:active {
+  cursor: grabbing;
+}
+
+.kort svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kort__aktiv {
+  fill: var(--color-syren);
+  stroke: var(--color-primary);
+  stroke-width: 3;
+}
+
+.kort__knapper {
+  position: absolute;
+  right: var(--spacing-xs);
+  bottom: var(--spacing-xs);
+  display: flex;
+  gap: 8px;
+}
+
+.kort__knapper button {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--border-radius);
+  background: var(--color-white);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+.kort {
+  width: 100%;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  border-radius: var(--border-radius);
+  background: var(--color-white);
+  aspect-ratio: var(--kort-ratio, 4 / 3); /* computer: følger kortets proportioner */
+}
+
+@media (max-width: 767px) {
+  .kort {
+    aspect-ratio: auto;
+    height: 70vh; /* fallback til ældre browsere */
+    height: 70svh; /* mobil: fylder 70 % af skærmhøjden */
+  }
+}

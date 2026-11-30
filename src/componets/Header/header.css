@@ -1,0 +1,44 @@
+.image {
+  display: block;
+  width: 100%;
+  height: 333px;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.tekst-container {
+  color: var(--color-primary);
+}
+
+@media (min-width: 469px) {
+  .image {
+    width: auto;
+    max-width: 100%;
+    height: 600px;
+    margin-bottom: 24px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 900px) {
+  .grid_1-3 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  .grid_1-3 .tekst-container {
+    order: 1;
+    grid-column: 1 / 2;
+  }
+
+  .grid_1-3 .image {
+    order: 2;
+    grid-column: 2 / 5;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 730;
+    margin-bottom: 0;
+  }
+}

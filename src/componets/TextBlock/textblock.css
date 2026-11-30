@@ -1,0 +1,25 @@
+.textboks {
+  background-color: var(--color-hortensia);
+  padding: var(--spacing-3xl) var(--spacing-xl);
+  color: var(--color-primary);
+  margin-top: var(--section-spacing);
+  border-radius: var(--border-radius);
+}
+
+.textboks > h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 769px) {
+  .text-block-section {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .textboks {
+    grid-column: 2 / 4;
+    padding: var(--spacing-3xl) var(--spacing-xxl);
+  }
+}
