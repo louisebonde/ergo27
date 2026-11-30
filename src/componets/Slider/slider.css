@@ -41,14 +41,12 @@
   display: none;
 }
 
-.content > * {
-  flex: 0 0 300px;
+.content > .container {
+  flex: 0 0 290px;
+  padding-inline: 0;
   scroll-snap-align: start;
 }
 
-card > .container {
-  padding-inline: 0;
-}
 .arrow button:disabled {
   cursor: default;
 }
