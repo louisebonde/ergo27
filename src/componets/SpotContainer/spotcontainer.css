@@ -1,0 +1,85 @@
+.spot {
+  --spot-overlap: var(--section-spacing);
+  --spot-bg: var(--color-hortensia); /* standard = blå */
+  --spot-color: var(--color-primary);
+  margin-top: var(--section-spacing);
+}
+
+.spot--green {
+  --spot-bg: var(--color-primary);
+  --spot-color: var(--color-white);
+}
+
+.spot--pink {
+  --spot-bg: var(--color-syren);
+  --spot-color: var(--color-primary);
+}
+.spot__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.spot__box {
+  background-color: var(--spot-bg);
+  color: var(--spot-color);
+  padding: var(--spacing-4xl) var(--spacing-xl);
+  border-radius: var(--border-radius);
+  position: relative;
+  z-index: 1;
+}
+
+.spot__box > h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.spot__image {
+  display: block;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 767px) {
+  .container.spot {
+    padding-inline: 0;
+    overflow-x: clip;
+  }
+
+  .spot__image {
+    grid-row: 1;
+    width: calc(100% - var(--page-padding-mobile));
+    aspect-ratio: 1 / 1;
+  }
+
+  .spot__box {
+    grid-row: 2;
+    margin-top: calc(var(--spot-overlap) * -1);
+    margin-left: var(--page-padding-mobile);
+    margin-right: -10px;
+  }
+}
+@media (min-width: 768px) {
+  .spot {
+    padding-bottom: var(--spot-overlap); /* plads til boksen under billedet */
+  }
+
+  .spot__image,
+  .spot__box {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .spot__image {
+    width: 75%;
+    aspect-ratio: 3 / 2;
+  }
+
+  .spot__box {
+    align-self: end;
+    justify-self: end;
+    width: 48.5%;
+    margin-bottom: calc(var(--spot-overlap) * -1);
+  }
+}

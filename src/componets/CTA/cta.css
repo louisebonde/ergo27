@@ -1,0 +1,51 @@
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 10px 20px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cta h4 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+  font-weight: var(--font-weight-semibold);
+}
+
+.cta_background--primary,
+.cta_background--secondary {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  height: 100%;
+}
+
+.cta--primary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.cta_background--primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.cta--secondary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+}
+
+.cta_background--secondary {
+  background-color: var(--color-white);
+}
