@@ -1,0 +1,96 @@
+.program {
+  margin-top: var(--spacing-4xl);
+}
+/* btn */
+.day-selector {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.day-button {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  padding: 9px;
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+}
+
+.day-button--active {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.day-button h4 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* program */
+
+.card {
+  padding: var(--spacing-xs);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--spacing-xs);
+  margin-top: var(--spacing-xs);
+  color: var(--color-primary);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "title       meta"
+    "description description";
+
+  column-gap: var(--spacing-sm);
+  align-items: start;
+}
+
+.card_title {
+  grid-area: title;
+  margin: 0;
+}
+
+.card_description {
+  grid-area: description;
+  margin-top: var(--spacing-md);
+}
+
+.card_description p {
+  margin: 0 0 var(--spacing-xs);
+}
+
+.card_description p:last-child {
+  margin-bottom: 0;
+}
+
+.card_meta {
+  grid-area: meta;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.card_time {
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-h4);
+  font-weight: var(--font-weight-semibold);
+}
+
+.card--break {
+  background-color: var(--color-eucalyptus);
+}
+.card--plenary {
+  background-color: var(--color-hortensia);
+}
+.card--track {
+  background-color: var(--color-katteurt);
+}
+.card--selected {
+  background-color: var(--color-syren);
+}

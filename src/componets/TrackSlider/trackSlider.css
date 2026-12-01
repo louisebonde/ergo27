@@ -1,0 +1,47 @@
+.track-slider {
+  container-type: inline-size;
+}
+.track-slider_heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--spacing-xs);
+}
+
+.track-slider_heading h3 {
+  margin-bottom: 0;
+  color: var(--color-primary);
+}
+
+.track-slider_arrows {
+  display: flex;
+  gap: 12px;
+}
+
+.track-slider_arrows button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.track-slider_arrows button:disabled {
+  cursor: default;
+}
+
+.track-slider_content {
+  margin-right: calc(50% - 50vw);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.track-slider_content::-webkit-scrollbar {
+  display: none;
+}
+
+.track-slider_content > * {
+  flex: 0 0 100cqw;
+  scroll-snap-align: start;
+}
