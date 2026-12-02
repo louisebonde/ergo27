@@ -1,7 +1,7 @@
 // components/Navbar/navbar.jsx
 "use client";
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import Image from "next/image";
 import "./navbar.css";
@@ -12,6 +12,22 @@ function Navbar() {
 
   const closeMenu = () => setOpen(false);
 
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const supabase = createClient();
+
+    // Er der allerede et login, når siden åbner?
+    supabase.auth.getSession().then(({ data }) => setIsLoggedIn(!!data.session));
+
+    // Opdater, hvis man logger ind eller ud
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoggedIn(!!session);
+    });
+
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
   return (
     <div className="container">
       <nav className="navbar">
@@ -20,9 +36,15 @@ function Navbar() {
         </Link>
 
         <div className="nav-right">
-          <Link href="/login" className="lock" onClick={closeMenu} aria-label="Log ind">
-            <Image src="/icons/Locked.svg" alt="" width={22} height={24} />
-          </Link>
+          {isLoggedIn ? (
+            <Link href="/mit-program" className="lock" onClick={closeMenu} aria-label="Mit program">
+              <Image src="/icons/Unlocked.svg" alt="" width={22} height={24} />
+            </Link>
+          ) : (
+            <Link href="/login" className="lock" onClick={closeMenu} aria-label="Log ind">
+              <Image src="/icons/Locked.svg" alt="" width={22} height={24} />
+            </Link>
+          )}
 
           <button className="burger" onClick={() => setOpen(!open)} aria-label={open ? "Luk menu" : "Åbn menu"} aria-expanded={open}>
             <span className={open ? "bar bar1 open" : "bar bar1"} />
@@ -48,7 +70,13 @@ function Navbar() {
             </li>
 
             <li>
-              <CTA text="Login" variant="primary" href="/login" />
+              {isLoggedIn ? (
+                <form action="/auth/signout" method="post">
+                  <CTA text="Log ud" variant="primary" type="submit" />
+                </form>
+              ) : (
+                <CTA text="Login" variant="primary" href="/login" />
+              )}
             </li>
           </ul>
         </div>
