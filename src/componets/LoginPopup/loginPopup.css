@@ -1,0 +1,62 @@
+.login-popup {
+  color: var(--color-primary);
+  background-color: var(--color-eucalyptus);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xxl) var(--spacing-xxl);
+}
+
+.login-popup > h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--spacing-xl);
+}
+.form-label {
+  margin-bottom: -2px;
+  font-size: var(--font-size-small);
+}
+.input-email {
+  width: 100%;
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  border: none;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-primary);
+}
+
+.input-email:focus {
+  border: 2px solid var(--color-primary);
+  outline: none;
+  box-shadow: none;
+}
+
+.login-popup .cta {
+  display: flex;
+  width: 100%;
+  border: 2px solid var(--color-primary);
+  padding: var(--spacing-xs);
+  justify-content: center;
+}
+
+.input-error {
+  color: var(--color-primary-dark);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  margin-top: -8px;
+  margin-bottom: var(--spacing-md);
+}
+
+@media (min-width: 769px) {
+  .grid-1-1-1-1 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .login-popup {
+    padding: var(--spacing-3xl) var(--spacing-3xl);
+    grid-column: 2/4;
+  }
+}

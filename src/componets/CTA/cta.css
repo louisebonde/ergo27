@@ -37,7 +37,6 @@
 
 .cta_background--primary {
   background-color: var(--color-primary);
-  color: var(--color-white);
 }
 
 .cta--secondary {
@@ -47,5 +46,5 @@
 }
 
 .cta_background--secondary {
-  background-color: var(--color-white);
+  background-color: var(--color-eucalyptus);
 }

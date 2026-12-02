@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import "./cta.css";
 
 const MotionLink = motion.create(Link);
+const MotionButton = motion.button;
 
 const backgroundVariants = {
   initial: { width: "0%" },
@@ -23,12 +24,13 @@ const textVariants = {
   },
 };
 
-function CTA({ text = "Login", variant = "primary", href }) {
+function CTA({ text = "Login", variant = "primary", href, type = "button", ...props }) {
   const className = `cta cta--${variant}`;
 
   const content = (
     <>
       {variant === "primary" && <motion.span className="cta_background--primary" variants={backgroundVariants} transition={{ duration: 0.3, ease: "easeOut" }} />}
+
       {variant === "secondary" && <motion.span className="cta_background--secondary" variants={backgroundVariants} transition={{ duration: 0.3, ease: "easeOut" }} />}
 
       <motion.h4 variants={textVariants[variant]} transition={{ duration: 0.3, ease: "easeOut" }}>
@@ -37,10 +39,25 @@ function CTA({ text = "Login", variant = "primary", href }) {
     </>
   );
 
+  const sharedProps = {
+    className,
+    initial: "initial",
+    whileHover: "hover",
+    ...props,
+  };
+
+  if (href) {
+    return (
+      <MotionLink href={href} {...sharedProps}>
+        {content}
+      </MotionLink>
+    );
+  }
+
   return (
-    <MotionLink href={href} className={className} initial="initial" whileHover="hover">
+    <MotionButton type={type} {...sharedProps}>
       {content}
-    </MotionLink>
+    </MotionButton>
   );
 }
 
