@@ -3,6 +3,7 @@
   background-color: var(--color-eucalyptus);
   border-radius: var(--border-radius);
   padding: var(--spacing-xxl) var(--spacing-xxl);
+  margin-top: var(--section-spacing);
 }
 
 .login-popup > h4 {
