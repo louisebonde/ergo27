@@ -1,11 +1,14 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Header from "@/componets/Header/header";
 import SpotContainer from "@/componets/SpotContainer/spotcontainer";
+import ProgramList from "@/componets/ProgramList/ProgramList";
 import { createClient } from "@/lib/supabase/server";
 
 async function MyProgramContent() {
-  const supabase = await createClient();
+  await connection();
 
+  const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();
   const isLoggedIn = !!claimsData?.claims;
 
@@ -13,7 +16,13 @@ async function MyProgramContent() {
     return <SpotContainer variant="green" eyebrow="Opret dit personlige program" title="Log ind for at vælge dine spor" text="Log ind på din profil for at tilmelde dig de spor, du ønsker at deltage i, og sammensætte dit personlige program." imageSrc="/IMG/22-faellesskabet.png" imageAlt="Person, der sidder på en stol" ctaText="Login" ctaHref="/login" />;
   }
 
-  return <p>Her kommer dit personlige program.</p>;
+  // Logget ind: hent programmet og brugerens valg
+  const { data: sessions } = await supabase.from("sessions").select("*").order("day").order("starts_at");
+
+  const { data: rows } = await supabase.from("user_selections").select("round, session_id");
+  const selections = Object.fromEntries((rows ?? []).map((r) => [r.round, r.session_id]));
+
+  return <ProgramList sessions={sessions ?? []} selections={selections} isLoggedIn personal />;
 }
 
 export default function Home() {

@@ -81,7 +81,10 @@
   line-height: var(--line-height-h4);
   font-weight: var(--font-weight-semibold);
 }
-
+.card_action {
+  grid-column: 1 / -1;
+  margin-top: var(--spacing-md);
+}
 .card--break {
   background-color: var(--color-eucalyptus);
 }
@@ -93,4 +96,17 @@
 }
 .card--selected {
   background-color: var(--color-syren);
+}
+
+@media (min-width: 769px) {
+  .grid_1-1-1-1 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: var(--spacing-xl);
+  }
+
+  .grid_1-1-1-1 > .program {
+    grid-column: 2 / 4;
+    min-width: 0;
+  }
 }
