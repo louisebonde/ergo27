@@ -29,7 +29,9 @@
 }
 
 .track-slider_content {
-  margin-right: calc(50% - 50vw);
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+  scroll-padding-inline: calc(50vw - 50%);
   display: flex;
   align-items: flex-start;
   gap: var(--spacing-sm);

@@ -1,0 +1,41 @@
+.popup {
+  width: min(90vw, 40rem);
+  padding: var(--spacing-3xl);
+  border: none;
+  border-radius: var(--border-radius);
+  background-color: var(--color-eucalyptus);
+  color: var(--color-primary);
+}
+
+.popup:popover-open {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+.popup::backdrop {
+  background-color: rgb(255 255 255 / 0.7);
+}
+
+.popup-close {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  background: none;
+  border: none;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.popup .cta {
+  width: 100%;
+  justify-content: center;
+  border: 2px solid var(--color-primary);
+}
+
+.popup h4,
+.popup h2,
+.popup p {
+  margin: 0;
+}

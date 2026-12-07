@@ -2,6 +2,9 @@
 import { useState } from "react";
 import "./ProgramList.css";
 import TrackSlider from "../TrackSlider/trackSlider";
+import { createClient } from "@/lib/supabase/client";
+import CTA from "../CTA/cta";
+import ChangeTrackPopup from "../ChangeTrackPopup/changeTrackPopup";
 
 const time = (t) => t.slice(0, 5);
 
@@ -30,57 +33,154 @@ function Description({ text }) {
     </div>
   );
 }
+function PersonalSlot({ round, chosenId }) {
+  const picked = round.options.find((o) => o.id === chosenId);
+  const first = round.options[0];
 
-export default function ProgramList({ sessions }) {
+  if (picked) {
+    return (
+      <div className="card card--track card--selected">
+        <h4 className="card_title">{picked.title}</h4>
+        <div className="card_meta">
+          <span className="card_time">
+            {time(picked.starts_at)}-{time(picked.ends_at)}
+          </span>
+          {picked.room && <span className="card_room">{picked.room}</span>}
+        </div>
+        {picked.description && <Description text={picked.description} />}
+        <div className="card_action">
+          <CTA text="Omvalg" variant="primary" href="/program" />
+        </div>
+      </div>
+    );
+  }
+
+  // Brugeren har ikke valgt noget endnu
+  return (
+    <div className="card card--empty">
+      <h4 className="card_title">Du har endnu ikke valgt et spor</h4>
+      <div className="card_meta">
+        <span className="card_time">
+          {time(first.starts_at)}-{time(first.ends_at)}
+        </span>
+      </div>
+      <Description text="Gå tilbage til det fulde program, og tilføj de spor, du ønsker at deltage i, for at opbygge dit personlige program." />
+      <div className="card_action">
+        <CTA text="Fuldt program" variant="primary" href="/program" />
+      </div>
+    </div>
+  );
+}
+
+export default function ProgramList({ sessions, selections = {}, isLoggedIn = false, personal = false }) {
   const [day, setDay] = useState(1);
+  const [chosen, setChosen] = useState(selections);
+  const [savingId, setSavingId] = useState(null);
+  const [saveError, setSaveError] = useState("");
+  const [pendingTrack, setPendingTrack] = useState(null);
+
+  function handleChoose(track) {
+    const currentId = chosen[track.round];
+
+    if (currentId && currentId !== track.id) {
+      console.log("her skal popuppen vises for", track.title);
+      setPendingTrack(track);
+      return;
+    }
+
+    chooseTrack(track);
+  }
+
+  async function chooseTrack(track) {
+    setSavingId(track.id);
+    setSaveError("");
+
+    const supabase = createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      setSaveError("Du er ikke logget ind. Log ind igen.");
+      setSavingId(null);
+      return;
+    }
+
+    const { error } = await supabase.from("user_selections").upsert({ user_id: user.id, round: track.round, session_id: track.id }, { onConflict: "user_id,round" });
+
+    if (error) {
+      console.error(error);
+      setSaveError("Kunne ikke gemme dit valg. Prøv igen.");
+    } else {
+      setChosen((prev) => ({ ...prev, [track.round]: track.id }));
+    }
+
+    setSavingId(null);
+  }
+
   const items = group(sessions.filter((s) => s.day === day));
+
+  async function confirmChange() {
+    await chooseTrack(pendingTrack);
+    setPendingTrack(null);
+  }
 
   return (
     <div className="container">
-      <section className="program">
-        <div className="day-selector">
-          <button className={day === 1 ? "day-button day-button--active" : "day-button"} onClick={() => setDay(1)}>
-            <h4>Dag 1</h4>
-          </button>
+      <div className="grid_1-1-1-1">
+        <section className="program">
+          <div className="day-selector">
+            <button className={day === 1 ? "day-button day-button--active" : "day-button"} onClick={() => setDay(1)}>
+              <h4>Dag 1</h4>
+            </button>
 
-          <button className={day === 2 ? "day-button day-button--active" : "day-button"} onClick={() => setDay(2)}>
-            <h4>Dag 2</h4>
-          </button>
-        </div>
-        {items.map((item) =>
-          item.kind === "fixed" ? (
-            <div key={item.session.id} className={`card card--${item.session.type}`}>
-              <h4 className="card_title">{item.session.title}</h4>
-              <div className="card_meta">
-                <span className="card_time">
-                  {time(item.session.starts_at)}-{time(item.session.ends_at)}
-                </span>
-                {item.session.room && <span className="card_room">{item.session.room}</span>}
+            <button className={day === 2 ? "day-button day-button--active" : "day-button"} onClick={() => setDay(2)}>
+              <h4>Dag 2</h4>
+            </button>
+          </div>
+
+          {saveError && <p className="input-error">{saveError}</p>}
+
+          {items.map((item) =>
+            item.kind === "fixed" ? (
+              <div key={item.session.id} className={`card card--${item.session.type}`}>
+                <h4 className="card_title">{item.session.title}</h4>
+                <div className="card_meta">
+                  <span className="card_time">
+                    {time(item.session.starts_at)}-{time(item.session.ends_at)}
+                  </span>
+                  {item.session.room && <span className="card_room">{item.session.room}</span>}
+                </div>
+                {item.session.description && <Description text={item.session.description} />}
               </div>
-              {item.session.description && <Description text={item.session.description} />}{" "}
-            </div>
-          ) : (
-            <TrackSlider key={`round-${item.options[0].id}`} heading="Tilmeld dig et spor:">
-              {item.options.map((o) => {
-                const isSelected = false;
+            ) : personal ? (
+              <PersonalSlot key={`round-${item.options[0].id}`} round={item} chosenId={selections[item.round]} />
+            ) : (
+              <TrackSlider key={`round-${item.options[0].id}`} heading="Tilmeld dig et spor:">
+                {item.options.map((o) => {
+                  const isSelected = chosen[o.round] === o.id;
 
-                return (
-                  <article key={o.id} className={isSelected ? "card card--track card--selected" : "card card--track"}>
-                    <h4 className="card_title">{o.title}</h4>
-                    <div className="card_meta">
-                      <span className="card_time">
-                        {time(o.starts_at)}-{time(o.ends_at)}
-                      </span>
-                      {o.room && <span className="card_room">{o.room}</span>}
-                    </div>
-                    {o.description && <Description text={o.description} />}{" "}
-                  </article>
-                );
-              })}
-            </TrackSlider>
-          ),
-        )}
-      </section>
+                  return (
+                    <article key={o.id} className={isSelected ? "card card--track card--selected" : "card card--track"}>
+                      <h4 className="card_title">{o.title}</h4>
+                      <div className="card_meta">
+                        <span className="card_time">
+                          {time(o.starts_at)}-{time(o.ends_at)}
+                        </span>
+                        {o.room && <span className="card_room">{o.room}</span>}
+                      </div>
+                      {o.description && <Description text={o.description} />}
+
+                      <div className="card_action">{!isLoggedIn ? <CTA text="Tilføj til dit program" variant="primary" href="/login" /> : isSelected ? <CTA text="Tilføjet til dit program" variant="primary" disabled /> : <CTA text={savingId === o.id ? "Gemmer..." : "Tilføj til dit program"} variant="primary" onClick={() => handleChoose(o)} disabled={savingId === o.id} />}</div>
+                    </article>
+                  );
+                })}
+              </TrackSlider>
+            ),
+          )}
+        </section>
+      </div>
+      {pendingTrack && <ChangeTrackPopup saving={savingId === pendingTrack.id} onConfirm={confirmChange} onCancel={() => setPendingTrack(null)} />}
     </div>
   );
 }
