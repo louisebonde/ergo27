@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import CTA from "@/componets/CTA/cta";
+import CTA from "@/components/CTA/cta";
 import "./header.css";
 
 function Header({

@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import Header from "@/componets/Header/header";
-import SpotContainer from "@/componets/SpotContainer/spotcontainer";
-import ProgramList from "@/componets/ProgramList/ProgramList";
+import Header from "@/components/Header/header";
+import SpotContainer from "@/components/SpotContainer/spotcontainer";
+import ProgramList from "@/components/ProgramList/ProgramList";
 import { createClient } from "@/lib/supabase/server";
 
 async function MyProgramContent() {

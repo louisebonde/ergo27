@@ -1,6 +1,6 @@
 import "./globals.css";
-import Navbar from "@/componets/Nav/navbar";
-import Footer from "@/componets/Footer/footer";
+import Navbar from "@/components/Nav/navbar";
+import Footer from "@/components/Footer/footer";
 
 export const metadata = {
   title: "Ergoterapeutforeningen",

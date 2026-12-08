@@ -1,4 +1,4 @@
-import Map from "@/componets/Map/map";
+import Map from "@/components/Map/map";
 
 export default function Home() {
   return (

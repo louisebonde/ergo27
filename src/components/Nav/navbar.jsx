@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import Image from "next/image";
 import "./navbar.css";
-import CTA from "@/componets/CTA/cta";
+import CTA from "@/components/CTA/cta";
 
 function Navbar() {
   const [open, setOpen] = useState(false);
