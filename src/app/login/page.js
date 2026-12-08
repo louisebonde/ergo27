@@ -1,4 +1,4 @@
-import LoginPopup from "@/componets/LoginPopup/loginPopup";
+import LoginPopup from "@/components/LoginPopup/loginPopup";
 
 export default function LoginPage() {
   return <LoginPopup />;
