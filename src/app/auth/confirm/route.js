@@ -13,7 +13,8 @@ export async function GET(request) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (!error) {
-      redirectTo.pathname = "/program";
+      redirectTo.pathname = "/mit-program";
+      redirectTo.searchParams.set("login", "success");
       return NextResponse.redirect(redirectTo);
     }
   }

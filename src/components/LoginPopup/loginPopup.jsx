@@ -1,5 +1,5 @@
 "use client";
-import { useState, useLayoutEffect } from "react";
+import { useState } from "react";
 import "./loginPopup.css";
 import CTA from "../CTA/cta";
 import * as z from "zod";
@@ -14,15 +14,7 @@ const schema = z.object({
 const LoginPopup = () => {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | sending | sent
-
-  //   useLayoutEffect(() => {
-  //     return () => {
-  //       setEmail("");
-  //       setError("");
-  //       setStatus("idle");
-  //     };
-  //   }, []);
+  const [status, setStatus] = useState("idle");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -65,7 +57,7 @@ const LoginPopup = () => {
               <h2>Tjek din mail</h2>
               <p>Vi har sendt et login-link til {email}. Åbn linket i denne browser for at logge ind.</p>
               <p>Kommer mailen ikke? Tjek din spam, eller prøv igen med en anden mailadresse.</p>
-              <CTA text="Prøv igen" variant="secondary" onClick={() => setStatus("idle")} />
+              <CTA text="Tilbage" variant="secondary" onClick={() => setStatus("idle")} />
             </>
           ) : (
             <form onSubmit={handleSubmit}>

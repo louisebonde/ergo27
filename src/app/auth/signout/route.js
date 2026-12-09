@@ -5,5 +5,5 @@ export async function POST(request) {
   const supabase = await createClient();
   await supabase.auth.signOut();
 
-  return NextResponse.redirect(new URL("/program", request.url), { status: 302 });
+  return NextResponse.redirect(new URL("/", request.url), { status: 302 });
 }
