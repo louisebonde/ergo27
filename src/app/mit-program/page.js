@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import Header from "@/components/Header/header";
 import SpotContainer from "@/components/SpotContainer/spotcontainer";
 import ProgramList from "@/components/ProgramList/ProgramList";
+import LoginSuccessPopup from "@/components/LoginSuccessPopup/loginSuccessPopup";
 import { createClient } from "@/lib/supabase/server";
 
 async function MyProgramContent() {
@@ -25,7 +26,12 @@ async function MyProgramContent() {
   return <ProgramList sessions={sessions ?? []} selections={selections} isLoggedIn personal />;
 }
 
-export default function Home() {
+async function LoginSuccessState({ searchParams }) {
+  const params = await searchParams;
+  return <LoginSuccessPopup open={params.login === "success"} />;
+}
+
+export default function Home({ searchParams }) {
   return (
     <div>
       <main>
@@ -33,6 +39,10 @@ export default function Home() {
 
         <Suspense fallback={<p>Henter...</p>}>
           <MyProgramContent />
+        </Suspense>
+
+        <Suspense fallback={null}>
+          <LoginSuccessState searchParams={searchParams} />
         </Suspense>
       </main>
     </div>
