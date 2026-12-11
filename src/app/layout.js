@@ -5,6 +5,9 @@ import Footer from "@/components/Footer/footer";
 export const metadata = {
   title: "Ergoterapeutforeningen",
   description: "Beskrivelse af siden",
+  icons: {
+    icon: "/icons/Logo.svg",
+  },
 };
 
 export default function RootLayout({ children }) {
