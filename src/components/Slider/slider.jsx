@@ -42,10 +42,10 @@ export default function Slider() {
           <h2>Læs mere om de faglige spor:</h2>
           <div className="arrow">
             <button type="button" aria-label="Forrige" className="arrow-left" disabled={!canScrollLeft} onClick={() => scrollByCard(-1)}>
-              <Image src={canScrollLeft ? "/icons/arrowLeft.svg" : "/icons/arrowLeftDisabled.svg"} alt="" width={15} height={15} />
+              <Img src={canScrollLeft ? "/icons/arrowLeft.svg" : "/icons/arrowLeftDisabled.svg"} alt="" width={15} height={15} />
             </button>
             <button type="button" aria-label="Næste" className="arrow-right" disabled={!canScrollRight} onClick={() => scrollByCard(1)}>
-              <Image src={canScrollRight ? "/icons/arrowRight.svg" : "/icons/arrowRightDisabled.svg"} alt="" width={15} height={15} />
+              <Img src={canScrollRight ? "/icons/arrowRight.svg" : "/icons/arrowRightDisabled.svg"} alt="" width={15} height={15} />
             </button>
           </div>
         </div>
