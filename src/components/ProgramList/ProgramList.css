@@ -1,6 +1,9 @@
 .program {
   margin-top: var(--spacing-4xl);
 }
+h3 {
+  color: var(--color-primary);
+}
 /* btn */
 .day-selector {
   display: flex;
@@ -97,6 +100,9 @@
 .card--selected {
   background-color: var(--color-syren);
 }
+.next-session {
+  margin-top: var(--spacing-4xl);
+}
 
 @media (min-width: 769px) {
   .grid_1-1-1-1 {
@@ -106,6 +112,11 @@
   }
 
   .grid_1-1-1-1 > .program {
+    grid-column: 2 / 4;
+    min-width: 0;
+  }
+
+  .grid_1-1-1-1 > .next-session {
     grid-column: 2 / 4;
     min-width: 0;
   }

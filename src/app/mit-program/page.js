@@ -5,6 +5,7 @@ import SpotContainer from "@/components/SpotContainer/spotcontainer";
 import ProgramList from "@/components/ProgramList/ProgramList";
 import LoginSuccessPopup from "@/components/LoginSuccessPopup/loginSuccessPopup";
 import { createClient } from "@/lib/supabase/server";
+import NextSession from "@/components/NextSession/nextSession";
 
 async function MyProgramContent() {
   await connection();
@@ -23,7 +24,12 @@ async function MyProgramContent() {
   const { data: rows } = await supabase.from("user_selections").select("round, session_id");
   const selections = Object.fromEntries((rows ?? []).map((r) => [r.round, r.session_id]));
 
-  return <ProgramList sessions={sessions ?? []} selections={selections} isLoggedIn personal />;
+  return (
+    <>
+      <NextSession sessions={sessions ?? []} selections={selections} />
+      <ProgramList sessions={sessions ?? []} selections={selections} isLoggedIn personal />
+    </>
+  );
 }
 
 async function LoginSuccessState({ searchParams }) {
@@ -36,7 +42,6 @@ export default function Home({ searchParams }) {
     <div>
       <main>
         <Header eyebrow="Mit program" title="Dit personlige program" text="Få overblik over dine valgte spor og oplæg, og se hvad der er på programmet for dig under ERGO27." imageSrc="/IMG/5-lunge.png" imageAlt="person fylder opvaskemaskinen" />
-
         <Suspense fallback={<p>Henter...</p>}>
           <MyProgramContent />
         </Suspense>
