@@ -73,11 +73,11 @@ function Navbar() {
 
             <li>
               {isLoggedIn ? (
-                <form action="/auth/signout" method="post">
+                <form action="/auth/signout" method="post" onClick={closeMenu}>
                   <CTA text="Log ud" variant="primary" type="submit" />
                 </form>
               ) : (
-                <CTA text="Login" variant="primary" href="/login" />
+                <CTA text="Login" variant="primary" href="/login" onClick={closeMenu} />
               )}
             </li>
           </ul>
