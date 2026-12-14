@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import "./ProgramList.css";
 import TrackSlider from "../TrackSlider/trackSlider";
-import SpotContainer from "../SpotContainer/spotcontainer";
 import { createClient } from "@/lib/supabase/client";
 import CTA from "../CTA/cta";
 import ChangeTrackPopup from "../ChangeTrackPopup/changeTrackPopup";

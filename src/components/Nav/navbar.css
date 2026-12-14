@@ -27,6 +27,14 @@
   display: block;
 }
 
+.lock button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
 .nav-links {
   display: none;
   position: fixed;

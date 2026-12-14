@@ -37,9 +37,11 @@ function Navbar() {
 
         <div className="nav-right">
           {isLoggedIn ? (
-            <Link href="/mit-program" className="lock" onClick={closeMenu} aria-label="Mit program">
-              <Image src="/icons/Unlocked.svg" alt="" width={22} height={24} />
-            </Link>
+            <form action="/auth/signout" method="post" className="lock">
+              <button type="submit" onClick={closeMenu} aria-label="Log ud">
+                <Image src="/icons/Unlocked.svg" alt="" width={22} height={24} />
+              </button>
+            </form>
           ) : (
             <Link href="/login" className="lock" onClick={closeMenu} aria-label="Log ind">
               <Image src="/icons/Locked.svg" alt="" width={22} height={24} />
