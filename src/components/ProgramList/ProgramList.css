@@ -36,6 +36,9 @@ h3 {
   line-height: var(--line-height-h4);
   font-weight: var(--font-weight-semibold);
 }
+.card_room {
+  color: var(--color-primary);
+}
 
 /* program */
 

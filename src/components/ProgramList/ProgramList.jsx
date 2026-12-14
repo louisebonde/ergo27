@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import "./ProgramList.css";
 import TrackSlider from "../TrackSlider/trackSlider";
 import { createClient } from "@/lib/supabase/client";
@@ -24,6 +25,24 @@ function group(sessions) {
   }
   return items;
 }
+function Room({ room, onRoomClick }) {
+  if (!room) return null;
+
+  if (onRoomClick) {
+    return (
+      <button type="button" onClick={() => onRoomClick(room)}>
+        {room}
+      </button>
+    );
+  }
+
+  return (
+    <Link href="/kort" className="card_room">
+      {room}
+    </Link>
+  );
+}
+
 function Description({ text }) {
   return (
     <div className="card_description">
@@ -33,7 +52,7 @@ function Description({ text }) {
     </div>
   );
 }
-function PersonalSlot({ round, chosenId }) {
+function PersonalSlot({ round, chosenId, onRoomClick }) {
   const picked = round.options.find((o) => o.id === chosenId);
   const first = round.options[0];
 
@@ -45,7 +64,7 @@ function PersonalSlot({ round, chosenId }) {
           <span className="card_time">
             {time(picked.starts_at)}-{time(picked.ends_at)}
           </span>
-          {picked.room && <span className="card_room">{picked.room}</span>}
+          <Room room={picked.room} onRoomClick={onRoomClick} />
         </div>
         {picked.description && <Description text={picked.description} />}
         <div className="card_action">
@@ -72,7 +91,7 @@ function PersonalSlot({ round, chosenId }) {
   );
 }
 
-export default function ProgramList({ sessions, selections = {}, isLoggedIn = false, personal = false }) {
+export default function ProgramList({ sessions, selections = {}, isLoggedIn = false, personal = false, onRoomClick }) {
   const [day, setDay] = useState(1);
   const [chosen, setChosen] = useState(selections);
   const [savingId, setSavingId] = useState(null);
@@ -149,12 +168,12 @@ export default function ProgramList({ sessions, selections = {}, isLoggedIn = fa
                   <span className="card_time">
                     {time(item.session.starts_at)}-{time(item.session.ends_at)}
                   </span>
-                  {item.session.room && <span className="card_room">{item.session.room}</span>}
+                  <Room room={item.session.room} onRoomClick={onRoomClick} />{" "}
                 </div>
                 {item.session.description && <Description text={item.session.description} />}
               </div>
             ) : personal ? (
-              <PersonalSlot key={`round-${item.options[0].id}`} round={item} chosenId={selections[item.round]} />
+              <PersonalSlot key={`round-${item.options[0].id}`} round={item} chosenId={selections[item.round]} onRoomClick={onRoomClick} />
             ) : (
               <TrackSlider key={`round-${item.options[0].id}`} heading="Tilmeld dig et spor:">
                 {item.options.map((o) => {
@@ -167,7 +186,7 @@ export default function ProgramList({ sessions, selections = {}, isLoggedIn = fa
                         <span className="card_time">
                           {time(o.starts_at)}-{time(o.ends_at)}
                         </span>
-                        {o.room && <span className="card_room">{o.room}</span>}
+                        <Room room={o.room} onRoomClick={onRoomClick} />{" "}
                       </div>
                       {o.description && <Description text={o.description} />}
 

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { getNextSession } from "@/lib/nextSession";
 import "../ProgramList/ProgramList.css";
 
@@ -36,7 +37,9 @@ export default function NextSession({ sessions, selections }) {
                 <span className="card_time">
                   {time(next.starts_at)}-{time(next.ends_at)}
                 </span>
-                {next.room && <span className="card_room">{next.room}</span>}
+                <Link href="/kort" className="card_room">
+                  {next.room}
+                </Link>
               </div>
             </div>
           )}
