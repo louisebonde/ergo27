@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Header from "@/components/Header/header";
 import ProgramList from "@/components/ProgramList/ProgramList";
 import { createClient } from "@/lib/supabase/server";
+import SpotContainer from "@/components/SpotContainer/spotcontainer";
 
 async function Program() {
   await connection();
@@ -26,9 +27,13 @@ async function Program() {
     console.log("valg fra databasen:", data, selError);
     selections = Object.fromEntries((data ?? []).map((r) => [r.round, r.session_id]));
   }
-  console.log("isLoggedIn:", isLoggedIn, "selections:", selections);
-
-  return <ProgramList sessions={sessions} selections={selections} isLoggedIn={isLoggedIn} />;
+  return (
+    <div>
+      <ProgramList sessions={sessions} selections={selections} isLoggedIn={isLoggedIn} />
+      {!isLoggedIn && <SpotContainer variant="green" eyebrow="Opret dit personlige program" title="Log ind for at vælge dine spor" text="Log ind på din profil for at tilmelde dig de spor, du ønsker at deltage i, og sammensætte dit personlige program." imageSrc="/IMG/22-faellesskabet.png" imageAlt="Personer rundt om et bord som kigger på en computer" ctaText="login" ctaHref="/login" />}
+      {isLoggedIn && <SpotContainer eyebrow="Dit personlige program" title="Hold styr på dine tilmeldinger" text="Se dine valgte spor og oplæg samlet i dit personlige program." imageSrc="/IMG/19-professionshoejskoler.png" imageAlt="Personer holder noget reb" ctaText="Dit personlige program" ctaHref="/mit-program" />}
+    </div>
+  );
 }
 
 export default function ProgramPage() {

@@ -8,17 +8,7 @@ const CTA_BY_VARIANT = {
   green: "secondary",
 };
 
-function SpotContainer({
-  imageSrc,
-  imageAlt,
-  eyebrow,
-  title,
-  text,
-  ctaText,
-  ctaVariant,
-  ctaHref,
-  variant = "blue", // "blue" | "green" | "pink"
-}) {
+function SpotContainer({ imageSrc, imageAlt, eyebrow, title, text, ctaText, ctaVariant, ctaHref, variant = "blue" }) {
   return (
     <section className={`container spot spot--${variant}`}>
       <div className="spot__inner">
