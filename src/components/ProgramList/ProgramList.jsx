@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import "./ProgramList.css";
 import TrackSlider from "../TrackSlider/trackSlider";
@@ -58,7 +58,7 @@ function PersonalSlot({ round, chosenId, onRoomClick }) {
 
   if (picked) {
     return (
-      <div className="card card--track card--selected">
+      <div id={`session-${picked.id}`} className="card card--track card--selected">
         <h4 className="card_title">{picked.title}</h4>
         <div className="card_meta">
           <span className="card_time">
@@ -97,6 +97,42 @@ export default function ProgramList({ sessions, selections = {}, isLoggedIn = fa
   const [savingId, setSavingId] = useState(null);
   const [saveError, setSaveError] = useState("");
   const [pendingTrack, setPendingTrack] = useState(null);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const id = hash.replace("#session-", "");
+      const session = sessions.find((s) => s.id === id);
+
+      if (session) {
+        setDay(session.day);
+        setChosen((prev) => ({ ...prev, [session.round]: session.id }));
+      }
+    }
+  }, [sessions]);
+
+  useEffect(() => {
+    if (!personal) return;
+
+    const hash = window.location.hash;
+    if (!hash.startsWith("#session-")) return;
+
+    const sessionId = hash.replace("#session-", "");
+    const session = sessions.find((item) => item.id === sessionId);
+
+    if (!session) return;
+
+    setDay(session.day);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.getElementById(`session-${sessionId}`)?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      });
+    });
+  }, [personal, sessions]);
 
   function handleChoose(track) {
     const currentId = chosen[track.round];
@@ -190,7 +226,7 @@ export default function ProgramList({ sessions, selections = {}, isLoggedIn = fa
                       </div>
                       {o.description && <Description text={o.description} />}
 
-                      <div className="card_action">{!isLoggedIn ? <CTA text="Tilføj til dit program" variant="primary" href="/login" /> : isSelected ? <CTA text="Tilføjet til dit program" variant="primary" disabled /> : <CTA text={savingId === o.id ? "Gemmer..." : "Tilføj til dit program"} variant="primary" onClick={() => handleChoose(o)} disabled={savingId === o.id} />}</div>
+                      <div className="card_action">{!isLoggedIn ? <CTA text="Tilføj til dit program" variant="primary" href="/login" /> : isSelected ? <CTA text="Tilføjet til dit program" variant="primary" href={`/mit-program#session-${o.id}`} /> : <CTA text={savingId === o.id ? "Gemmer..." : "Tilføj til dit program"} variant="primary" onClick={() => handleChoose(o)} disabled={savingId === o.id} />}</div>
                     </article>
                   );
                 })}
