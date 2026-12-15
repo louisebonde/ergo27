@@ -26,7 +26,7 @@ export default function Slider() {
     const track = trackRef.current;
     if (!track) return;
 
-    const firstCard = track.querySelector(".card");
+    const firstCard = track.firstElementChild;
     if (!firstCard) return;
 
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
@@ -39,7 +39,7 @@ export default function Slider() {
     <section className="slide">
       <div className="container">
         <div className="heading">
-          <h2>Læs mere om de faglige spor:</h2>
+          <h2>Faglige spor på ERGO27:</h2>
           <div className="arrow">
             <button type="button" aria-label="Forrige" className="arrow-left" disabled={!canScrollLeft} onClick={() => scrollByCard(-1)}>
               <Image src={canScrollLeft ? "/icons/ArrowLeft.svg" : "/icons/ArrowLeftDisabled.svg"} alt="" width={15} height={15} />
@@ -55,7 +55,7 @@ export default function Slider() {
           <Card imgSrc="/IMG/9-neuro.png" imgAlt="Person, der sidder på en stol" eyebrow="Neurorehabilitering & dekanylering" text="Ny viden om rehabilitering efter hjerneskade med fokus på dysfagi, motorisk læring og dekanylering." />
           <Card imgSrc="/IMG/18-arbejdstilsynet.png" imgAlt="Person, der sidder på en stol" eyebrow="Organisation & ledelse" text="Ny viden om udvikling af ergoterapi på akuthospitaler med fokus på arbejdsprocesser, strategisk ledelse og onboarding." />
           <Card imgSrc="/IMG/15-sundhedfremme-og-forebyggelse.png" imgAlt="Person, der sidder på en stol" eyebrow="Aktivitet, teori & assessment" text="Ny viden om aktivitetscentreret ergoterapi med fokus på OTIPM, gruppeinterventioner og vurdering af ADL-evner." />
-          <Card imgSrc="/IMG/13-hjaelpemidler.png" imgAlt="Person, der sidder på en stol" eyebrow="Dysfagi & dysfagiscreening" text="Ny viden om psykiatri, digital sundhed og sociale interventioner med fokus på brugerinddragelse, vægttab og kroniske smerter." />
+          <Card imgSrc="/IMG/13-hjaelpemidler.png" imgAlt="Person, der sidder på en stol" eyebrow="Psykiatri, samfund & digital sundhed " text="Ny viden om psykiatri, digital sundhed og sociale interventioner med fokus på brugerinddragelse, vægttab og kroniske smerter." />
         </div>
       </div>
     </section>

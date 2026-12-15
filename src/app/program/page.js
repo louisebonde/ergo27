@@ -4,6 +4,7 @@ import Header from "@/components/Header/header";
 import ProgramList from "@/components/ProgramList/ProgramList";
 import { createClient } from "@/lib/supabase/server";
 import SpotContainer from "@/components/SpotContainer/spotcontainer";
+import Loader from "@/components/Loader/loader";
 
 async function Program() {
   await connection();
@@ -41,7 +42,7 @@ export default function ProgramPage() {
     <main>
       <Header eyebrow="ERGO27" title="Find dine foretrukne spor" text="Gå på opdagelse i det fulde program, udforsk de forskellige spor, og vælg dem, du ønsker at deltage i." imageSrc="/IMG/14-psykiatri.png" imageAlt="Hænder der samler et puslespil" />
 
-      <Suspense fallback={<p>Henter program...</p>}>
+      <Suspense fallback={<Loader text="Henter program" />}>
         <Program />
       </Suspense>
     </main>

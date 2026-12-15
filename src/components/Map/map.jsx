@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import "./map.css";
+import CTA from "../CTA/cta";
 
 const MAX_ZOOM = 6;
-const MOBILE_START_ZOOM = 2.5;
 const START_CENTER = { x: 0.5, y: 0.5 };
 
 export default function Kort() {
@@ -62,11 +62,9 @@ export default function Kort() {
         base.current = { x: vb.x, y: vb.y, w: vb.width, h: vb.height };
         wrapRef.current.style.setProperty("--kort-ratio", `${vb.width} / ${vb.height}`);
 
-        const isMobile = window.matchMedia("(max-width: 767px)").matches;
-        const zoom = isMobile ? MOBILE_START_ZOOM : 1;
         const b = base.current;
         const { r, fitW } = limits();
-        const w = fitW / zoom;
+        const w = fitW;
 
         apply({
           x: b.x + b.w * START_CENTER.x - w / 2,
@@ -177,6 +175,19 @@ export default function Kort() {
   return (
     <div className="kort__ramme">
       <div ref={wrapRef} className="kort" />
+      <div className="kort__tilbage">
+        <CTA
+          text="Tilbage"
+          variant="primary"
+          onClick={() => {
+            if (window.history.length > 1) {
+              window.history.back();
+            } else {
+              window.location.assign("/");
+            }
+          }}
+        />
+      </div>
     </div>
   );
 }

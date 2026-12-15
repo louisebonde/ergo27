@@ -12,11 +12,15 @@ function Footer() {
             <p>1358 København K</p>
           </div>
           <div>
-            <p>Telefon: 8882 6270</p>
+            <p>
+              Telefon: <a href="tel:88826270">8882 6270</a>
+            </p>
             <p>Mandag til torsdag kl. 10.00 - 15.00</p>
             <p>Fredag kl. 10.00 - 13.30</p>
           </div>
-          <p>Skriv til etf@etf.dk</p>
+          <p>
+            Skriv til <a href="mailto:etf@etf.dk">etf@etf.dk</a>
+          </p>
         </div>
       </div>
     </footer>

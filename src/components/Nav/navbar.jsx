@@ -29,7 +29,7 @@ function Navbar() {
   }, []);
 
   return (
-    <div className="container">
+    <div className="container navbar-container">
       <nav className="navbar">
         <Link href="/" className="logo" onClick={closeMenu}>
           <Image src="/icons/Logo.svg" alt="ERGO27 Logo" width={48} height={48} />

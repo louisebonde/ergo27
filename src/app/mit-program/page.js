@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import Header from "@/components/Header/header";
 import SpotContainer from "@/components/SpotContainer/spotcontainer";
+import Loader from "@/components/Loader/loader";
 import ProgramList from "@/components/ProgramList/ProgramList";
 import LoginSuccessPopup from "@/components/LoginSuccessPopup/loginSuccessPopup";
 import { createClient } from "@/lib/supabase/server";
@@ -42,7 +43,7 @@ export default function Home({ searchParams }) {
     <div>
       <main>
         <Header eyebrow="Mit program" title="Dit personlige program" text="Få overblik over dine valgte spor og oplæg, og se hvad der er på programmet for dig under ERGO27." imageSrc="/IMG/5-lunge.png" imageAlt="person fylder opvaskemaskinen" />
-        <Suspense fallback={<p>Henter...</p>}>
+        <Suspense fallback={<Loader text="Henter dit personlige program" />}>
           <MyProgramContent />
         </Suspense>
 
