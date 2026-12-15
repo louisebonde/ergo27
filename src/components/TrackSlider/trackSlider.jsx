@@ -43,10 +43,10 @@ function TrackSlider({ heading, children }) {
         <h3>{heading}</h3>
         <div className="track-slider_arrows">
           <button type="button" aria-label="Forrige" disabled={!canScrollLeft} onClick={() => scrollByCard(-1)}>
-            <Image src={canScrollLeft ? "/icons/arrowLeft.svg" : "/icons/arrowLeftDisabled.svg"} alt="" width={15} height={15} />
+            <Image src={canScrollLeft ? "/icons/ArrowLeft.svg" : "/icons/ArrowLeftDisabled.svg"} alt="" width={15} height={15} />
           </button>
           <button type="button" aria-label="Næste" disabled={!canScrollRight} onClick={() => scrollByCard(1)}>
-            <Image src={canScrollRight ? "/icons/arrowRight.svg" : "/icons/arrowRightDisabled.svg"} alt="" width={15} height={15} />
+            <Image src={canScrollRight ? "/icons/ArrowRight.svg" : "/icons/ArrowRightDisabled.svg"} alt="" width={15} height={15} />
           </button>
         </div>
       </div>
