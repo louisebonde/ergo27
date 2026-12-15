@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Header from "@/components/Header/header";
 import Slider from "@/components/Slider/slider";
 import SpotContainer from "@/components/SpotContainer/spotcontainer";
+import Loader from "@/components/Loader/loader";
 import TextBlock from "@/components/TextBlock/textblock";
 import { createClient } from "@/lib/supabase/server";
 import NextSession from "@/components/NextSession/nextSession";
@@ -44,7 +45,7 @@ async function HomeContent() {
 export default function Home() {
   return (
     <main>
-      <Suspense fallback={<p>Henter forsiden...</p>}>
+      <Suspense fallback={<Loader text="Henter indhold..." />}>
         <HomeContent />
       </Suspense>
     </main>

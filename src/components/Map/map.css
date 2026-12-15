@@ -19,6 +19,11 @@
   width: 100%;
   height: 100%;
 }
+.kort__tilbage {
+  display: flex;
+  justify-content: center;
+  margin-top: -60px;
+}
 
 @media (max-width: 767px) {
   .kort {
@@ -30,5 +35,9 @@
 
   .kort:active {
     cursor: grabbing;
+  }
+
+  .kort__tilbage {
+    margin-top: -40px;
   }
 }

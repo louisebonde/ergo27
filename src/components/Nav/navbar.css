@@ -1,3 +1,10 @@
+.navbar-container {
+  position: sticky;
+  top: 0;
+  z-index: 102;
+  background: var(--color-white);
+}
+
 .navbar {
   position: relative;
   display: flex;
