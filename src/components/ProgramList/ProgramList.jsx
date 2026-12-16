@@ -52,7 +52,7 @@ function Description({ text }) {
     </div>
   );
 }
-function PersonalSlot({ round, chosenId, onRoomClick }) {
+function PersonalSlot({ round, chosenId, onRoomClick, day }) {
   const picked = round.options.find((o) => o.id === chosenId);
   const first = round.options[0];
 
@@ -209,7 +209,7 @@ export default function ProgramList({ sessions, selections = {}, isLoggedIn = fa
                 {item.session.description && <Description text={item.session.description} />}
               </div>
             ) : personal ? (
-              <PersonalSlot key={`round-${item.options[0].id}`} round={item} chosenId={selections[item.round]} onRoomClick={onRoomClick} />
+              <PersonalSlot key={`round-${item.options[0].id}`} round={item} chosenId={selections[item.round]} onRoomClick={onRoomClick} day={day} />
             ) : (
               <TrackSlider key={`round-${item.options[0].id}`} heading="Tilmeld dig et spor:">
                 {item.options.map((o) => {
