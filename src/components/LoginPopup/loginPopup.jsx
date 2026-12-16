@@ -44,7 +44,16 @@ const LoginPopup = () => {
     const { error: signInError } = await supabase.auth.signInWithOtp({ email });
 
     if (signInError) {
-      setError("Noget gik galt. Prøv igen.");
+      console.error(signInError);
+
+      if (signInError.message?.includes("tilmelding")) {
+        setError("Vi kan ikke finde nogen tilmelding med denne mail");
+      } else if (signInError.status === 429) {
+        setError("Du har bedt om en kode for nylig. Vent et minut, og prøv igen.");
+      } else {
+        setError("Noget gik galt. Prøv igen.");
+      }
+
       setStatus("idle");
       return;
     }
