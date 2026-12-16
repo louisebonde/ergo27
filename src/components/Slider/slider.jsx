@@ -51,11 +51,11 @@ export default function Slider() {
         </div>
 
         <div className="content" ref={trackRef} onScroll={updateArrows}>
-          <Card imgSrc="/IMG/7-dysfagi.png" imgAlt="Person, der sidder på en stol" eyebrow="Dysfagi & dysfagiscreening" text="Ny viden om screening, behandling og den ergoterapeutiske indsats ved dysfagi" />
-          <Card imgSrc="/IMG/9-neuro.png" imgAlt="Person, der sidder på en stol" eyebrow="Neurorehabilitering & dekanylering" text="Ny viden om rehabilitering efter hjerneskade med fokus på dysfagi, motorisk læring og dekanylering." />
-          <Card imgSrc="/IMG/18-arbejdstilsynet.png" imgAlt="Person, der sidder på en stol" eyebrow="Organisation & ledelse" text="Ny viden om udvikling af ergoterapi på akuthospitaler med fokus på arbejdsprocesser, strategisk ledelse og onboarding." />
-          <Card imgSrc="/IMG/15-sundhedfremme-og-forebyggelse.png" imgAlt="Person, der sidder på en stol" eyebrow="Aktivitet, teori & assessment" text="Ny viden om aktivitetscentreret ergoterapi med fokus på OTIPM, gruppeinterventioner og vurdering af ADL-evner." />
-          <Card imgSrc="/IMG/13-hjaelpemidler.png" imgAlt="Person, der sidder på en stol" eyebrow="Psykiatri, samfund & digital sundhed " text="Ny viden om psykiatri, digital sundhed og sociale interventioner med fokus på brugerinddragelse, vægttab og kroniske smerter." />
+          <Card imgSrc="/IMG/7-dysfagi.png" imgAlt="Ældre kvinde drikker væske gennem en sugerør" eyebrow="Dysfagi & dysfagiscreening" text="Ny viden om screening, behandling og den ergoterapeutiske indsats ved dysfagi" />
+          <Card imgSrc="/IMG/9-neuro.png" imgAlt="To personer laver kaffe sammen" eyebrow="Neurorehabilitering & dekanylering" text="Ny viden om rehabilitering efter hjerneskade med fokus på dysfagi, motorisk læring og dekanylering." />
+          <Card imgSrc="/IMG/18-arbejdstilsynet.png" imgAlt="Hænder tager handsker på over en åben kasse" eyebrow="Organisation & ledelse" text="Ny viden om udvikling af ergoterapi på akuthospitaler med fokus på arbejdsprocesser, strategisk ledelse og onboarding." />
+          <Card imgSrc="/IMG/15-sundhedfremme-og-forebyggelse.png" imgAlt="Person går op ad en trappe ved en elevator" eyebrow="Aktivitet, teori & assessment" text="Ny viden om aktivitetscentreret ergoterapi med fokus på OTIPM, gruppeinterventioner og vurdering af ADL-evner." />
+          <Card imgSrc="/IMG/13-hjaelpemidler.png" imgAlt="Person pakker tallerkener i en opvaskemaskine" eyebrow="Psykiatri, samfund & digital sundhed " text="Ny viden om psykiatri, digital sundhed og sociale interventioner med fokus på brugerinddragelse, vægttab og kroniske smerter." />
         </div>
       </div>
     </section>
