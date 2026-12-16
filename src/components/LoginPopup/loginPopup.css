@@ -44,9 +44,8 @@ form > h4 {
 }
 
 .input-error {
-  color: var(--color-primary-dark);
+  color: var(--color-error);
   font-size: var(--font-size-small);
-  font-weight: var(--font-weight-bold);
   margin-top: -8px;
   margin-bottom: var(--spacing-md);
 }
