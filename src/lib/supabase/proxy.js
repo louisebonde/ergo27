@@ -18,8 +18,6 @@ export async function updateSession(request) {
     },
   });
 
-  // Skriv ikke noget kode mellem createServerClient og getClaims.
-  // Det er den linje, der fornyer brugerens login.
   await supabase.auth.getClaims();
 
   return supabaseResponse;

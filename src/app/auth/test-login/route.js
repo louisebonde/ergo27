@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
-// Hver testbruger har en nøgle, en mail og en adgangskode i indstillingerne
 function getTestUsers() {
   return [
     {
@@ -24,10 +23,8 @@ export async function GET(request) {
   const redirectTo = request.nextUrl.clone();
   redirectTo.search = "";
 
-  // Find den testbruger, som nøglen hører til
   const testUser = key ? getTestUsers().find((u) => u.key && u.email && u.password && u.key === key) : undefined;
 
-  // Forkert eller manglende nøgle: send til almindeligt login, uden at sige hvorfor
   if (!testUser) {
     redirectTo.pathname = "/login";
     return NextResponse.redirect(redirectTo);
