@@ -18,7 +18,6 @@ async function Program() {
     return <p>Kunne ikke hente programmet.</p>;
   }
 
-  // Er brugeren logget ind, og hvad har de valgt?
   const { data: claimsData } = await supabase.auth.getClaims();
   const isLoggedIn = !!claimsData?.claims;
 

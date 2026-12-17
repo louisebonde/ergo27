@@ -11,10 +11,8 @@ export default function ChangeTrackPopup({ onConfirm, onCancel, saving = false }
     const popup = popupRef.current;
     if (!popup) return;
 
-    // Åbn popover'en, så snart komponenten er på siden
     if (!popup.matches(":popover-open")) popup.showPopover();
 
-    // Lukkes den med Esc eller et klik udenfor, skal siden vide det
     const handleToggle = (e) => {
       if (e.newState === "closed") onCancel();
     };
