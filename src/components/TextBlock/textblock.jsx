@@ -1,14 +1,7 @@
 import "./textblock.css";
 import CTA from "../CTA/cta";
 
-function TextBlock({
-  eyebrow, // lille overskrift (h4)
-  title, // hovedoverskrift (h1)
-  text, // brødtekst
-  ctaText, // valgfri
-  ctaHref, // valgfri
-  ctaVariant = "primary",
-}) {
+function TextBlock({ eyebrow, title, text, ctaText, ctaHref, ctaVariant = "primary" }) {
   return (
     <section className="container text-block-section">
       <div className="textboks">

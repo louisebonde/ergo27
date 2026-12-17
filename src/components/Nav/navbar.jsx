@@ -17,10 +17,8 @@ function Navbar() {
   useEffect(() => {
     const supabase = createClient();
 
-    // Er der allerede et login, når siden åbner?
     supabase.auth.getSession().then(({ data }) => setIsLoggedIn(!!data.session));
 
-    // Opdater, hvis man logger ind eller ud
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       setIsLoggedIn(!!session);
     });

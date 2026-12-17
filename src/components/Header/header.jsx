@@ -3,16 +3,7 @@ import Image from "next/image";
 import CTA from "@/components/CTA/cta";
 import "./header.css";
 
-function Header({
-  eyebrow, // lille overskrift (h4)
-  title, // hovedoverskrift (h1)
-  text, // brødtekst
-  imageSrc,
-  imageAlt = "",
-  ctaText, // valgfri
-  ctaHref, // valgfri
-  ctaVariant = "primary",
-}) {
+function Header({ eyebrow, title, text, imageSrc, imageAlt = "", ctaText, ctaHref, ctaVariant = "primary" }) {
   return (
     <header className="container">
       <div className="grid_1-3">
