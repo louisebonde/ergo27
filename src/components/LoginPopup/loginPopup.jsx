@@ -15,9 +15,8 @@ const LoginPopup = () => {
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | verifying
+  const [status, setStatus] = useState("idle");
 
-  // Nulstil formularen, når siden skjules (Next.js husker ellers tilstanden)
   useLayoutEffect(() => {
     return () => {
       setEmail("");
@@ -27,7 +26,6 @@ const LoginPopup = () => {
     };
   }, []);
 
-  // Trin 1: send koden til mailadressen
   const handleSendCode = async (e) => {
     e.preventDefault();
 
@@ -61,7 +59,6 @@ const LoginPopup = () => {
     setStatus("sent");
   };
 
-  // Trin 2: tjek koden, og log ind
   const handleVerify = async (e) => {
     e.preventDefault();
 
@@ -86,7 +83,6 @@ const LoginPopup = () => {
       return;
     }
 
-    // Logget ind: hent siden forfra, så serveren kan se loginet
     window.location.assign("/program");
   };
 
