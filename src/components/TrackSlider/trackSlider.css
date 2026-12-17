@@ -45,5 +45,5 @@
 
 .track-slider_content > * {
   flex: 0 0 100cqw;
-  scroll-snap-align: start;
+  scroll-snap-align: center;
 }
