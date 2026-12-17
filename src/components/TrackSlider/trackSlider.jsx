@@ -4,7 +4,7 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import "./trackSlider.css";
 
-function TrackSlider({ heading, children, activeId }) {
+function TrackSlider({ heading, children }) {
   const trackRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -23,23 +23,6 @@ function TrackSlider({ heading, children, activeId }) {
     window.addEventListener("resize", updateArrows);
     return () => window.removeEventListener("resize", updateArrows);
   }, [updateArrows]);
-
-  useEffect(() => {
-    if (!activeId) return;
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const track = trackRef.current;
-        const activeCard = track?.querySelector(`[id="session-${activeId}"]`);
-
-        if (!track || !activeCard) return;
-
-        const targetLeft = activeCard.offsetLeft - (track.clientWidth - activeCard.offsetWidth) / 2;
-
-        track.scrollTo({ left: targetLeft, behavior: "smooth" });
-      });
-    });
-  }, [activeId]);
 
   const scrollByCard = (direction) => {
     const track = trackRef.current;

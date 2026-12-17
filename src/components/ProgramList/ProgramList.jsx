@@ -100,18 +100,6 @@ export default function ProgramList({ sessions, selections = {}, isLoggedIn = fa
 
   useEffect(() => {
     const hash = window.location.hash;
-    if (hash) {
-      const id = hash.replace("#session-", "");
-      const session = sessions.find((s) => s.id === id);
-
-      if (session) {
-        setDay(session.day);
-      }
-    }
-  }, [sessions]);
-
-  useEffect(() => {
-    const hash = window.location.hash;
     if (!hash.startsWith("#session-")) return;
 
     const sessionId = hash.replace("#session-", "");
@@ -135,7 +123,6 @@ export default function ProgramList({ sessions, selections = {}, isLoggedIn = fa
     const currentId = chosen[track.round];
 
     if (currentId && currentId !== track.id) {
-      console.log("her skal popuppen vises for", track.title);
       setPendingTrack(track);
       return;
     }
@@ -208,7 +195,7 @@ export default function ProgramList({ sessions, selections = {}, isLoggedIn = fa
             ) : personal ? (
               <PersonalSlot key={`round-${item.options[0].id}`} round={item} chosenId={selections[item.round]} onRoomClick={onRoomClick} />
             ) : (
-              <TrackSlider key={`round-${item.options[0].id}`} heading="Tilmeld dig et spor:" activeId={chosen[item.round]}>
+              <TrackSlider key={`round-${item.options[0].id}`} heading="Tilmeld dig et spor:">
                 {item.options.map((o) => {
                   const isSelected = chosen[o.round] === o.id;
 
