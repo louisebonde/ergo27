@@ -52,7 +52,7 @@ function Description({ text }) {
     </div>
   );
 }
-function PersonalSlot({ round, chosenId, onRoomClick, day }) {
+function PersonalSlot({ round, chosenId, onRoomClick }) {
   const picked = round.options.find((o) => o.id === chosenId);
   const first = round.options[0];
 
@@ -68,7 +68,7 @@ function PersonalSlot({ round, chosenId, onRoomClick, day }) {
         </div>
         {picked.description && <Description text={picked.description} />}
         <div className="card_action">
-          <CTA text="Omvalg" variant="primary" href="/program" />
+          <CTA text="Omvalg" variant="primary" href={`/program#session-${picked.id}`} />
         </div>
       </div>
     );
@@ -85,7 +85,7 @@ function PersonalSlot({ round, chosenId, onRoomClick, day }) {
       </div>
       <Description text="Gå tilbage til det fulde program, og tilføj de spor, du ønsker at deltage i, for at opbygge dit personlige program." />
       <div className="card_action">
-        <CTA text="Fuldt program" variant="primary" href="/program" />
+        <CTA text="Fuldt program" variant="primary" href={`/program#session-${first.id}`} />
       </div>
     </div>
   );
@@ -106,14 +106,11 @@ export default function ProgramList({ sessions, selections = {}, isLoggedIn = fa
 
       if (session) {
         setDay(session.day);
-        setChosen((prev) => ({ ...prev, [session.round]: session.id }));
       }
     }
   }, [sessions]);
 
   useEffect(() => {
-    if (!personal) return;
-
     const hash = window.location.hash;
     if (!hash.startsWith("#session-")) return;
 
@@ -209,14 +206,14 @@ export default function ProgramList({ sessions, selections = {}, isLoggedIn = fa
                 {item.session.description && <Description text={item.session.description} />}
               </div>
             ) : personal ? (
-              <PersonalSlot key={`round-${item.options[0].id}`} round={item} chosenId={selections[item.round]} onRoomClick={onRoomClick} day={day} />
+              <PersonalSlot key={`round-${item.options[0].id}`} round={item} chosenId={selections[item.round]} onRoomClick={onRoomClick} />
             ) : (
-              <TrackSlider key={`round-${item.options[0].id}`} heading="Tilmeld dig et spor:">
+              <TrackSlider key={`round-${item.options[0].id}`} heading="Tilmeld dig et spor:" activeId={chosen[item.round]}>
                 {item.options.map((o) => {
                   const isSelected = chosen[o.round] === o.id;
 
                   return (
-                    <article key={o.id} className={isSelected ? "card card--track card--selected" : "card card--track"}>
+                    <article id={`session-${o.id}`} key={o.id} className={isSelected ? "card card--track card--selected" : "card card--track"}>
                       <h4 className="card_title">{o.title}</h4>
                       <div className="card_meta">
                         <span className="card_time">
